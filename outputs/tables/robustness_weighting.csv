@@ -1,0 +1,7 @@
+comparison,cluster_ari,countries_switching
+single vs main single,0.411894497437116,8
+family_one vs main family_one,0.36761969209947554,10
+family_two vs main family_two,0.2720970537261698,12
+single vs family_one (both weighted),0.4665015265856328,8
+single vs family_two (both weighted),0.7117890274834092,4
+family_one vs family_two (both weighted),0.7238276518428793,4

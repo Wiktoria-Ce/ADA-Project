@@ -1,0 +1,50 @@
+MY SOURCE DECISIONS AND REFERENCES (8 December 2026)
+
+AI use: OpenAI Codex drafted these notes and Claude (Anthropic) updated
+them. Details: AI_USE.txt.
+
+My main analysis uses only the five downloaded OECD and Eurostat datasets (notebook 10 adds
+one Eurostat file). The original file names, which include the dataset versions, and the
+hashes are in reports/audit/manifest.json.
+
+I verified codes in the OECD Data Explorer by selecting Labels > Both and reading Measure
+and Earnings of the spouse. I did not change or download the original data again.
+THP: Take-home pay; GEBT: Gross earnings before taxes;
+TPGG: Total payments to general government; CTGG: Cash transfers from general government;
+EECSSC: Employees' compulsory social security contributions;
+NOEARN_UNEMP: No earnings, unemployed; AW100: 100% of average wage; _Z: Not applicable.
+https://data-explorer.oecd.org/vis?df[ag]=OECD.CTP.TPS&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[vs]=2.1
+
+I choose E011 (household final consumption expenditure), not A01 (actual individual consumption).
+I use the classification references:
+https://www.oecd.org/content/dam/oecd/en/data/methods/OECD-PPPs-Detailed-results-classification.pdf
+https://dd.eionet.europa.eu/vocabulary/eurostat/ppp_cat/view
+https://www.ssb.no/en/statbank/table/10258/
+
+I select EXC_A as the annual average exchange rate and PPP_P31S14 as household consumption
+PPP in TABLE4. The OECD metadata of TABLE4 say that the exchange rates come from the IMF
+International Financial Statistics. I check UNIT_MEASURE=XDC_USD and the explicit CURRENCY field.
+https://data-explorer.oecd.org/vis?df[ag]=OECD.SDD.NAD&df[id]=DSD_NAMAIN10%40DF_TABLE4&df[vs]=2.0
+I use TABLE4 PPP only for my primary BGR value, because its EUR currency matches my income
+and FX data. For the other 35 countries I keep the detailed PPP, which comes from the same
+database as my prices. The metadata do not state the currency of the detailed BGR PPP, so
+I do not rely on it. The ratio detailed / TABLE4 PPP (1.955) is close to 1.95583, which
+implies, but does not prove, that the detailed BGR PPP is in BGN. I keep both versions in
+the data and mark this exception.
+
+I use 1 EUR = 1.95583 BGN only for a comparison.
+https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html
+I keep the Greek 10% marriage allowance described in:
+https://www.oecd.org/en/publications/taxing-wages-2024_dbcbac85-en/full-report/component-24.html
+I use the income definitions and children aged 6–11 from:
+https://ec.europa.eu/eurostat/cache/metadata/en/earn_net_esms.htm
+https://www.oecd.org/en/publications/taxing-wages-2025_b3a95829-en/full-report/methodology-and-limitations_49306c2c.html
+
+I follow the course requirements for separated stages, shared functions, dependencies,
+reproducibility and explicit tool/code attribution:
+https://unil-ada.github.io/materials/project/project-requirements.pdf
+For 2023 the Eurostat net earnings were compiled by the OECD (Eurostat metadata,
+earn_net_esms.htm), so OECD vs Eurostat is a comparison of two published versions, not an
+independent validation. For Sweden PPP, exchange rate and price level do not match exactly;
+I could not establish why.
+Reuse terms: see README (Eurostat, OECD and IMF).

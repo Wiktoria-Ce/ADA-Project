@@ -1,0 +1,10 @@
+figure,report_file,question,notebook,caption
+1,figure_01_income_vs_prices,RQ1,05,"Nominal net income of a single earner against the price level of household consumption, 36 countries, 2023."
+2,figure_02_rank_nominal_vs_pp,RQ1,05,"Rank by nominal equivalised income (grey) and by purchasing power (blue), single earner. Prices move some countries by up to seven places."
+3,figure_03_rank_by_scenario,RQ2,05,Purchasing-power ranks of the three households. The countries that move most are highlighted.
+4,figure_04_relative_prices_heatmap,RQ3,05,"Relative prices of food, housing and utilities, and transport (category price level / overall price level, USA = 1)."
+5,figure_05_pca_clusters,RQ3,06,"Three financial profiles from K-means (k = 3) on purchasing power and relative prices, shown on the first two principal components, single scenario."
+6,figure_06_cluster_profiles,RQ3,06,Cluster centres: mean purchasing power and relative prices of each profile; colours show standard deviations from the mean.
+7,figure_07_single_vs_family_pp,RQ4,07,"Family against single purchasing power, with the proportional benchmark lines (1/2.1 and 2/2.1 of single purchasing power)."
+8,figure_08_prediction_model_comparison,"RQ4, RQ4a",07,"Leave-one-out error of each model relative to the median-FPPR benchmark 0C (log scale, lower is better)."
+9,figure_09_robustness_overview,Robustness,08,"Agreement (ARI) between my main clusters and the clusters after changing one data, sample or method choice."

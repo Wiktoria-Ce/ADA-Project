@@ -1,0 +1,24 @@
+{
+  "countries": 36,
+  "country_scenario_rows": 108,
+  "raw_hashes_verified": true,
+  "income_balance_checks": 108,
+  "primary_ppp": "Detailed E011 for 35 countries; TABLE4 PPP_P31S14 with explicit EUR currency for BGR",
+  "primary_ppp_currency_matches_fx": true,
+  "max_primary_pli_residual": 0.5344580417562668,
+  "pli_display_bound_exceptions": [
+    "SWE"
+  ],
+  "table4_revision_difference_flags": [
+    "CHE"
+  ],
+  "max_detailed_ppp_difference_pct": 6.954865355936413,
+  "execution_location": "local machine",
+  "limitations": [
+    "OECD and Eurostat income revisions differ; source sensitivity remains necessary.",
+    "Detailed BGR PPP currency is inferred for diagnostics only; primary BGR PPP has explicit EUR metadata.",
+    "CHE TABLE4 PPP differs from detailed PPP; I retain the detailed version with its matching price database.",
+    "SWE PPP/FX/PLI residual is slightly outside the display-rounding bound and is retained as a diagnostic.",
+    "No purchasing-power ranking or modelling has been performed."
+  ]
+}

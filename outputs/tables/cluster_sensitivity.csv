@@ -1,0 +1,6 @@
+check,ari_with_main,countries_changing,which
+PP weighted x sqrt(3),0.411894497437116,8,"CZE, DNK, EST, ISL, JPN, KOR, NLD, SVK"
+RobustScaler,1.0,0,-
+Prices only,0.8275977616191401,2,"DNK, SVN"
+Ward instead of K-means,0.6630495914248851,4,"CAN, CZE, EST, SVK"
+Without South Korea,1.0,0,-

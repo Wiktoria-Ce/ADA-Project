@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+*.zip
+.venv/
+.vscode/
+# My local backups of earlier code versions and old notes
+backup/
+docs/archive/
+# Upload packages for Nuvolos and Overleaf (not part of the repository)
+PACZKI_*/

@@ -1,0 +1,37 @@
+country_code,country,rank_nominal_single,rank_pp_single,rank_change_prices_single
+CHE,Switzerland,1,1,0
+NLD,Netherlands,7,2,5
+LUX,Luxembourg,3,3,0
+NOR,Norway,6,4,2
+DEU,Germany,12,5,7
+ISL,Iceland,2,6,-4
+AUT,Austria,11,7,4
+AUS,Australia,5,8,-3
+CAN,Canada,8,9,-1
+USA,United States,4,10,-6
+KOR,South Korea,17,11,6
+BEL,Belgium,14,12,2
+DNK,Denmark,9,13,-4
+IRL,Ireland,10,14,-4
+SWE,Sweden,15,15,0
+FIN,Finland,13,16,-3
+FRA,France,18,17,1
+JPN,Japan,19,18,1
+NZL,New Zealand,16,19,-3
+ESP,Spain,22,20,2
+CYP,Cyprus,21,21,0
+ITA,Italy,20,22,-2
+MLT,Malta,23,23,0
+POL,Poland,30,24,6
+GRC,Greece,25,25,0
+SVN,Slovenia,27,26,1
+CZE,Czechia,26,27,-1
+EST,Estonia,24,28,-4
+PRT,Portugal,28,29,-1
+LTU,Lithuania,29,30,-1
+ROU,Romania,35,31,4
+HRV,Croatia,33,32,1
+BGR,Bulgaria,36,33,3
+LVA,Latvia,31,34,-3
+HUN,Hungary,34,35,-1
+SVK,Slovakia,32,36,-4

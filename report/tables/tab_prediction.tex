@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\caption{Leave-one-out results (36 countries). RMSE in PPP USD for family PP.}\label{tab:pred}
+\vspace{4pt}
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{PP one earner} & \multicolumn{2}{c}{PP two earners} & FPPR one & FPPR two \\
+Model & RMSE & $R^2$ & RMSE & $R^2$ & $R^2$ & $R^2$ \\
+\midrule
+0A Mean & 7{,}098 & $-0.06$ & 12{,}435 & $-0.06$ & $-0.06$ & $-0.06$ \\
+0B Proportional & 3{,}871 & 0.69 & 2{,}620 & 0.95 & $-4.04$ & $-2.57$ \\
+0C Median FPPR & 1{,}793 & 0.93 & 1{,}458 & 0.985 & $-0.09$ & 0.00 \\
+1 Single PP & 1{,}842 & 0.93 & 1{,}471 & 0.985 & $-0.09$ & 0.00 \\
+2 Single PP + prices & 1{,}936 & 0.92 & 1{,}555 & 0.983 & $-0.24$ & $-0.18$ \\
+3 Ridge & 1{,}933 & 0.92 & 1{,}563 & 0.983 & $-0.12$ & 0.04 \\
+\bottomrule
+\end{tabular}
+\end{table}

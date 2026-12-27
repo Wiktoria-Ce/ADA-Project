@@ -1,0 +1,72 @@
+HOW I USED AI TOOLS IN THIS PROJECT
+
+The course allows AI tools if their use is declared. This is my record.
+
+Tools
+- ChatGPT (OpenAI): planning the project, discussing the research
+  questions and the choice of data sources, before 8 December 2026.
+- OpenAI Codex: on 8 December 2026 it inspected my five CSV files and
+  wrote the first version of the preparation code (helpers.py and
+  notebooks 01-03, with their texts) and the source notes in docs/.
+- Claude (Anthropic): from 9 December 2026 it reviewed and simplified
+  the preparation code, and wrote the code of notebooks 04-10 and of
+  src/features.py, clustering.py, plotting.py, prediction.py and
+  robustness.py. It also drafted the texts in the notebooks (including
+  the "What I see" parts, from the computed results) and the README.
+- Claude also proposed the detailed specification of several methods
+  (for example the benchmark models and diagnostics for RQ4, the
+  criteria for choosing k and the robustness tests). I accepted or
+  changed each proposal myself; these decisions are in the log.
+- Claude searched and checked the literature with me and wrote the
+  draft text of all sections of the report from the computed results.
+  I revised this text myself.
+- Claude also added the Swiss and Dutch compulsory payments test to
+  notebook 08 (26 Dec 2026), after I chose this option.
+- Claude also wrote the code in notebook 09 that writes the report
+  tables, and in December 2026 added the tests suggested by the
+  ChatGPT audit to notebook 08 (equal weight for PP and prices in all
+  households, model 2 vs 1 without KOR, LUX and CHE, Eurostat income
+  for all 36 countries) and revised the report text.
+- For the project video, I set the concept, the visual style and the
+  structure. Following my instructions, Claude wrote the draft script
+  and the code for the animation and the background sound (26 Dec
+  2026), and I reviewed the versions and decided on the changes.
+- At my request (my idea), Claude also wrote notebook 10, a small
+  extension that compares purchasing power with the Eurostat severe
+  deprivation rate (26 Dec 2026).
+- On 27 December 2026 Claude did a last check of the repository before
+  submission: it shortened the setup cells, removed repeated code,
+  corrected some notes and texts and ran all ten notebooks again. The
+  results did not change.
+- NotebookLM (Google): checked whether the citations in drafts of the
+  report are supported by the source PDFs, pointed me to the rules in
+  Taxing Wages that I use to explain the countries in section 6.2, and
+  reviewed the consistency and clarity of the text. I checked every
+  comment against the source or the data, with the help of Claude,
+  before changing anything.
+- ChatGPT (OpenAI): in December 2026 it also audited the
+  calculations, methodology, report, literature and course
+  requirements independently (stages A-C), and did a final audit of
+  version 5. Claude checked each point against the data and the
+  sources; the confirmed points were changed, the others were rejected
+  with a reason (see the log).
+
+What I asked for
+Each code file starts with a short "AI use" note that names the tool and
+my request. The full list of tasks, with dates, checks and my decisions,
+is in docs/ai_usage_log.md.
+
+What I decided and checked myself
+- The research questions, the 36 countries, the three households and
+  the five data sources (and the deprivation data for the extension).
+- The source decisions (OECD vs Eurostat income, Bulgarian and Swiss
+  PPP), and the decision on each method proposal (for example k = 3
+  with equal weights, and family PP and FPPR as prediction targets).
+- I looked at the results of each stage before going on. Notebooks
+  01-09 were run on Nuvolos from a fresh kernel; notebook 10 was added
+  later and was not run there. Every number in the results
+  comes from this code. The four tables in the report are
+  written by notebook 09 from the output CSV files.
+
+I do not claim that I wrote the AI-generated code or the draft texts
+without help.

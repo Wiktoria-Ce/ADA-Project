@@ -1,0 +1,37 @@
+country_code,country,kmeans_single,ward_single,kmeans_family_one,ward_family_one,kmeans_family_two,ward_family_two,income_only_single,income_only_family_one,income_only_family_two
+AUS,Australia,1,1,1,1,1,1,2,2,2
+AUT,Austria,2,2,2,1,2,2,2,2,2
+BEL,Belgium,2,2,2,1,2,2,2,2,2
+BGR,Bulgaria,3,3,3,3,3,3,3,3,3
+CAN,Canada,1,2,1,1,1,2,2,2,2
+CHE,Switzerland,1,1,1,1,1,1,1,1,1
+CYP,Cyprus,2,2,2,2,2,3,3,3,3
+CZE,Czechia,2,3,2,2,2,3,3,3,3
+DEU,Germany,2,2,2,1,2,2,2,2,2
+DNK,Denmark,2,2,2,1,2,2,2,2,2
+ESP,Spain,2,2,2,2,2,3,3,3,3
+EST,Estonia,2,3,2,2,2,3,3,3,3
+FIN,Finland,2,2,2,2,2,2,2,2,2
+FRA,France,2,2,2,2,2,2,2,2,2
+GRC,Greece,3,3,3,3,3,3,3,3,3
+HRV,Croatia,3,3,3,3,3,3,3,3,3
+HUN,Hungary,3,3,3,3,3,3,3,3,3
+IRL,Ireland,1,1,1,1,1,1,2,2,2
+ISL,Iceland,2,2,2,1,2,2,2,1,2
+ITA,Italy,2,2,2,2,2,3,3,3,3
+JPN,Japan,3,3,3,3,3,3,3,3,3
+KOR,South Korea,3,3,3,3,3,3,2,2,2
+LTU,Lithuania,3,3,3,3,3,3,3,3,3
+LUX,Luxembourg,1,1,1,1,1,1,2,1,2
+LVA,Latvia,3,3,3,3,3,3,3,3,3
+MLT,Malta,3,3,3,3,3,3,3,3,3
+NLD,Netherlands,2,2,2,1,2,2,2,2,2
+NOR,Norway,2,2,2,2,2,2,2,2,2
+NZL,New Zealand,1,1,1,1,1,1,2,2,2
+POL,Poland,3,3,3,3,3,3,3,3,3
+PRT,Portugal,3,3,3,3,3,3,3,3,3
+ROU,Romania,3,3,3,3,3,3,3,3,3
+SVK,Slovakia,2,3,2,2,2,3,3,3,3
+SVN,Slovenia,3,3,3,2,3,3,3,3,3
+SWE,Sweden,2,2,2,2,2,2,2,2,2
+USA,United States,1,1,1,1,1,1,2,2,2

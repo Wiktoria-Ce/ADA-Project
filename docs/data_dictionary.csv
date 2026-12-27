@@ -1,0 +1,99 @@
+variable,unit,description,table
+country_code,ISO3,My harmonised country identifier.,wide and long
+exchange_rate,currency/USD,Annual average exchange rate EXC_A from OECD TABLE4.,wide and long
+currency,currency code,Currency of the downloaded income/FX series; it can be retrospectively converted.,wide and long
+fx_status,source flag,Preserved observation status; an empty flag does not mean a missing numeric value.,wide and long
+fx_source_file,filename,Original input filename for this source component.,wide and long
+ppp_table4,currency/USA PPP dollar,Alternative HFCE PPP from TABLE4 with explicit currency metadata.,wide and long
+ppp_currency,currency code,Explicit TABLE4 currency used to check income/FX compatibility.,wide and long
+ppp_status,source flag,Preserved observation status; an empty flag does not mean a missing numeric value.,wide and long
+ppp_table4_source_file,filename,Original input filename for this source component.,wide and long
+year,year,"My observation year, 2023.",wide and long
+country,text,My harmonised country name.,wide and long
+ppp_transaction,code,E011 for detailed PPP or PPP_P31S14 for TABLE4 BGR.,wide and long
+ppp_base,reference area,USA is my PPP reference area.,wide and long
+fx_transaction,code,EXC_A denotes the annual average exchange rate.,wide and long
+price_food_oecd,OECD=100,"Downloaded price level index for food, base OECD.",wide and long
+price_food_usa,USA=100,"Downloaded price level index for food, base USA.",wide and long
+price_housing_oecd,OECD=100,"Downloaded price level index for housing, base OECD.",wide and long
+price_housing_usa,USA=100,"Downloaded price level index for housing, base USA.",wide and long
+price_overall_oecd,OECD=100,"Downloaded price level index for overall, base OECD.",wide and long
+price_overall_usa,USA=100,"Downloaded price level index for overall, base USA.",wide and long
+price_transport_oecd,OECD=100,"Downloaded price level index for transport, base OECD.",wide and long
+price_transport_usa,USA=100,"Downloaded price level index for transport, base USA.",wide and long
+price_source_file,filename,Original input filename for this source component.,wide and long
+price_status,source flag,Preserved observation status; an empty flag does not mean a missing numeric value.,wide and long
+ppp_detailed_raw,source national currency/USA PPP dollar,Unmodified detailed E011 PPP; I do not assume BGR is EUR.,wide and long
+ppp_detailed_source_file,filename,Original input filename for this source component.,wide and long
+detailed_ppp_diagnostic_divisor,ratio,"1.95583 for BGR, 1 elsewhere; diagnostic only.",wide and long
+ppp_detailed_diagnostic,"currency/USA PPP dollar, diagnostic",Detailed PPP after dividing BGR by 1.95583 solely for my cross-source diagnostic.,wide and long
+detailed_ppp_currency_note,text,My diagnostic currency caveat for detailed PPP.,wide and long
+ppp_cross_source_difference_pct,% of TABLE4,100 * (diagnostically normalised detailed PPP / TABLE4 PPP - 1).,wide and long
+ppp_revision_difference_flag,boolean,Absolute cross-source PPP difference exceeds my 1% diagnostic threshold.,wide and long
+ppp_consumption,currency/USA PPP dollar,My selected HFCE PPP: detailed E011 for 35 countries; TABLE4 PPP_P31S14 for BGR.,wide and long
+ppp_source_file,filename,Original input filename for this source component.,wide and long
+ppp_selection_reason,text,My documented source-selection reason.,wide and long
+ppp_source,text,My selected PPP dataset.,wide and long
+pli_implied_by_primary_ppp,USA=100,100 * selected PPP / annual average exchange rate.,wide and long
+pli_identity_residual,index points,Implied PLI minus downloaded overall USA-based PLI.,wide and long
+pli_rounding_bound,index points,Propagated half-quantum bound for three-significant-digit PPP and PLI; TABLE4 BGR PPP uses six decimal places.,wide and long
+pli_within_display_bound,boolean,Absolute identity residual is within my rounding bound plus 0.0002 numerical allowance.,wide and long
+currency_basis,text,My reminder that series currency and historical legal currency need not coincide.,wide and long
+net_family_one,currency/year,Annual net household income for my family_one scenario.,wide
+net_family_two,currency/year,Annual net household income for my family_two scenario.,wide
+net_single,currency/year,Annual net household income for my single scenario.,wide
+gross_family_one,currency/year,Annual gross household income for my family_one scenario.,wide
+gross_family_two,currency/year,Annual gross household income for my family_two scenario.,wide
+gross_single,currency/year,Annual gross household income for my single scenario.,wide
+income_source,text,OECD for 31 countries; Eurostat for BGR/HRV/CYP/MLT/ROU.,wide and long
+income_source_file,filename,Original input filename for this source component.,wide and long
+income_unit_raw,source code,"XDC for OECD; NAC for Eurostat, with currency compatibility checked separately.",wide and long
+income_status,source flag,Preserved observation status; an empty flag does not mean a missing numeric value.,wide and long
+scenario,code,"single = 100% AW without children; family_one = 100–0%; family_two = 100–100%, two children aged 6–11.",long
+net_income,currency/year,Annual net household income for the long-table scenario.,long
+gross_income,currency/year,Annual gross household income for the long-table scenario.,long
+country_code,ISO3,My harmonised country identifier.,analysis
+country,text,My harmonised country name.,analysis
+year,year,"Observation year, 2023.",analysis
+income_source,text,OECD for 31 countries; Eurostat for BGR/HRV/CYP/MLT/ROU.,analysis
+currency,currency code,"Currency of the income, exchange-rate and PPP series.",analysis
+price_level_usa,USA=100,Price level of household final consumption expenditure (E011).,analysis
+second_earner_gain_pct,%,"100 * (net family_two / net family_one - 1); modelled gain, not a causal effect of employment.",analysis
+fppr_one,ratio,Family Purchasing Power Ratio: pp_family_one / pp_single = net family_one / (2.1 * net single).,analysis
+fppr_two,ratio,Family Purchasing Power Ratio: pp_family_two / pp_single = net family_two / (2.1 * net single).,analysis
+rank_change_single_to_one,rank places,rank_pp_single - rank_pp_family_one; positive = better rank for the one-earner family.,analysis
+rank_change_single_to_two,rank places,rank_pp_single - rank_pp_family_two; positive = better rank for the two-earner family.,analysis
+rank_change_one_to_two,rank places,rank_pp_family_one - rank_pp_family_two; positive = better rank with two earners.,analysis
+equivalence_single,equivalent adults,Modified OECD equivalence factor for single (1.0 or 2.1).,analysis
+nominal_usd_single,USD/year,Annual net household income for single / annual average exchange rate.,analysis
+nominal_eq_usd_single,USD/year per equivalent adult,nominal_usd_single / equivalence factor.,analysis
+pp_single,PPP USD/year per equivalent adult (US prices),Purchasing power: net income for single / household consumption PPP / equivalence factor.,analysis
+rank_nominal_single,rank (1 = highest),Rank of nominal_eq_usd_single.,analysis
+rank_pp_single,rank (1 = highest),Rank of pp_single.,analysis
+rank_change_prices_single,rank places,rank_nominal_single - rank_pp_single; positive = moves up once living costs are taken into account.,analysis
+equivalence_family_one,equivalent adults,Modified OECD equivalence factor for family_one (1.0 or 2.1).,analysis
+nominal_usd_family_one,USD/year,Annual net household income for family_one / annual average exchange rate.,analysis
+nominal_eq_usd_family_one,USD/year per equivalent adult,nominal_usd_family_one / equivalence factor.,analysis
+pp_family_one,PPP USD/year per equivalent adult (US prices),Purchasing power: net income for family_one / household consumption PPP / equivalence factor.,analysis
+rank_nominal_family_one,rank (1 = highest),Rank of nominal_eq_usd_family_one.,analysis
+rank_pp_family_one,rank (1 = highest),Rank of pp_family_one.,analysis
+rank_change_prices_family_one,rank places,rank_nominal_family_one - rank_pp_family_one; positive = moves up once living costs are taken into account.,analysis
+equivalence_family_two,equivalent adults,Modified OECD equivalence factor for family_two (1.0 or 2.1).,analysis
+nominal_usd_family_two,USD/year,Annual net household income for family_two / annual average exchange rate.,analysis
+nominal_eq_usd_family_two,USD/year per equivalent adult,nominal_usd_family_two / equivalence factor.,analysis
+pp_family_two,PPP USD/year per equivalent adult (US prices),Purchasing power: net income for family_two / household consumption PPP / equivalence factor.,analysis
+rank_nominal_family_two,rank (1 = highest),Rank of nominal_eq_usd_family_two.,analysis
+rank_pp_family_two,rank (1 = highest),Rank of pp_family_two.,analysis
+rank_change_prices_family_two,rank places,rank_nominal_family_two - rank_pp_family_two; positive = moves up once living costs are taken into account.,analysis
+rel_price_food,ratio,"Food price level / overall consumption price level (both USA=100); relative price structure, not a budget share.",analysis
+rel_price_housing,ratio,"Housing price level / overall consumption price level (both USA=100); relative price structure, not a budget share.",analysis
+rel_price_transport,ratio,"Transport price level / overall consumption price level (both USA=100); relative price structure, not a budget share.",analysis
+kmeans_single,cluster id,"K-means cluster (k = 3) for single: pp_single and three relative prices, standardised; 1 = highest mean purchasing power.",clusters
+ward_single,cluster id,"Ward cluster (k = 3) for single, numbered in the same way.",clusters
+income_only_single,cluster id,Baseline: K-means (k = 3) on nominal_eq_usd_single only; 1 = highest income.,clusters
+kmeans_family_one,cluster id,"K-means cluster (k = 3) for family_one: pp_family_one and three relative prices, standardised; 1 = highest mean purchasing power.",clusters
+ward_family_one,cluster id,"Ward cluster (k = 3) for family_one, numbered in the same way.",clusters
+income_only_family_one,cluster id,Baseline: K-means (k = 3) on nominal_eq_usd_family_one only; 1 = highest income.,clusters
+kmeans_family_two,cluster id,"K-means cluster (k = 3) for family_two: pp_family_two and three relative prices, standardised; 1 = highest mean purchasing power.",clusters
+ward_family_two,cluster id,"Ward cluster (k = 3) for family_two, numbered in the same way.",clusters
+income_only_family_two,cluster id,Baseline: K-means (k = 3) on nominal_eq_usd_family_two only; 1 = highest income.,clusters

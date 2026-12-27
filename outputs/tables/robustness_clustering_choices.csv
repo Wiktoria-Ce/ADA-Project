@@ -1,0 +1,22 @@
+choice,scenario,cluster_ari,countries_switching
+Other random seeds (0-19),single,1.0,0
+RobustScaler,single,1.0,0
+Ward instead of K-means,single,0.6630495914248851,4
+k = 2,single,0.33453182607635823,not comparable
+k = 4,single,0.7402686638952829,not comparable
+Prices only,single,0.8275977616191401,2
+PP only,single,0.20614378639784764,13
+Other random seeds (0-19),family_one,1.0,0
+RobustScaler,family_one,1.0,0
+Ward instead of K-means,family_one,0.5565848176276266,7
+k = 2,family_one,0.3691097081160216,not comparable
+k = 4,family_one,0.9211577186934707,not comparable
+Prices only,family_one,0.8275977616191401,2
+PP only,family_one,0.2445796134602178,14
+Other random seeds (0-19),family_two,1.0,0
+RobustScaler,family_two,1.0,0
+Ward instead of K-means,family_two,0.47340997166769794,7
+k = 2,family_two,0.33453182607635823,not comparable
+k = 4,family_two,0.9211577186934707,not comparable
+Prices only,family_two,0.8275977616191401,2
+PP only,family_two,0.144420578909686,15

@@ -1,0 +1,31 @@
+variant,scenario,countries,rank_spearman,max_rank_change,countries_moving,biggest_movers,cluster_ari,countries_switching,which_switch
+Eurostat instead of OECD (27),single,27,0.996947496947497,2.0,7.0,"IRL, BEL, DNK",1.0,0,-
+Eurostat instead of OECD (27),family_one,27,0.9975579975579975,2.0,5.0,"IRL, HUN, LVA",1.0,0,-
+Eurostat instead of OECD (27),family_two,27,0.9963369963369964,2.0,6.0,"HUN, IRL, BEL",1.0,0,-
+Eurostat for the 27 shared (36 countries),single,36,0.9961389961389963,4.0,12.0,"HUN, IRL, BEL",1.0,0,-
+Eurostat for the 27 shared (36 countries),family_one,36,0.9966537966537966,4.0,8.0,"IRL, HUN, AUS",1.0,0,-
+Eurostat for the 27 shared (36 countries),family_two,36,0.9953667953667954,5.0,9.0,"HUN, IRL, BEL",1.0,0,-
+OECD countries only (31),single,31,,,,same values,0.7891678001731174,2,"EST, SVK"
+OECD countries only (31),family_one,31,,,,same values,1.0,0,-
+OECD countries only (31),family_two,31,,,,same values,0.7891678001731174,2,"EST, SVK"
+Switzerland: TABLE4 PPP,single,36,1.0,0.0,0.0,-,1.0,0,-
+Switzerland: TABLE4 PPP,family_one,36,1.0,0.0,0.0,-,1.0,0,-
+Switzerland: TABLE4 PPP,family_two,36,1.0,0.0,0.0,-,1.0,0,-
+Bulgaria: detailed PPP / 1.95583,single,36,1.0,0.0,0.0,-,1.0,0,-
+Bulgaria: detailed PPP / 1.95583,family_one,36,1.0,0.0,0.0,-,1.0,0,-
+Bulgaria: detailed PPP / 1.95583,family_two,36,1.0,0.0,0.0,-,1.0,0,-
+TABLE4 PPP for all countries,single,36,0.9994851994851994,1.0,4.0,"AUS, AUT, HUN",1.0,0,-
+TABLE4 PPP for all countries,family_one,36,0.9997425997425998,1.0,2.0,"BEL, ISL",1.0,0,-
+TABLE4 PPP for all countries,family_two,36,0.9997425997425998,1.0,2.0,"AUS, USA",1.0,0,-
+Without KOR,single,35,,,,same values,1.0,0,-
+Without KOR,family_one,35,,,,same values,1.0,0,-
+Without KOR,family_two,35,,,,same values,1.0,0,-
+Without LUX,single,35,,,,same values,1.0,0,-
+Without LUX,family_one,35,,,,same values,1.0,0,-
+Without LUX,family_two,35,,,,same values,1.0,0,-
+Without CHE,single,35,,,,same values,0.8021478626057613,2,"EST, SVK"
+Without CHE,family_one,35,,,,same values,1.0,0,-
+Without CHE,family_two,35,,,,same values,0.8021478626057613,2,"EST, SVK"
+Without KOR + LUX + CHE,single,33,,,,same values,0.7881481481481482,2,"EST, SVK"
+Without KOR + LUX + CHE,family_one,33,,,,same values,0.3272933182332956,10,"AUT, BEL, DEU, DNK, ISL, JPN, MLT, NLD, PRT, SVN"
+Without KOR + LUX + CHE,family_two,33,,,,same values,0.7881481481481482,2,"EST, SVK"

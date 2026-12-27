@@ -1,0 +1,7 @@
+scale,family,equivalence,median_fppr,countries_family_above_single
+Modified OECD (main),family_one,2.1,0.5474830973416991,0
+Modified OECD (main),family_two,2.1,1.008468505014804,21
+Square root,family_one,2.0,0.574857252208784,0
+Square root,family_two,2.0,1.0588919302655442,33
+Original OECD,family_one,2.7,0.4258201868213215,0
+Original OECD,family_two,2.7,0.7843643927892919,0

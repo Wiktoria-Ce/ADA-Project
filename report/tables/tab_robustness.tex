@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\caption{Summary of the robustness tests.}\label{tab:robust}
+\vspace{4pt}
+\centering\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{7.6cm}}
+\toprule
+Change & Result \\
+\midrule
+Income source (27 shared countries) & rank Spearman $\ge$ 0.996, max rank change 2, cluster ARI 1.00 \\
+Income source, all 36 countries kept & max rank change 5, cluster ARI 1.00 \\
+Sample: OECD countries only (31) & cluster ARI 0.79--1.00 \\
+Switzerland: National Accounts PPP & rank Spearman 1.000, cluster ARI 1.00 \\
+Bulgaria: detailed PPP / 1.95583 & rank Spearman 1.000, cluster ARI 1.00 \\
+National Accounts PPP for all countries & rank Spearman $\ge$ 0.999, cluster ARI 1.00 \\
+Scaling: RobustScaler & cluster ARI 1.00 \\
+Random seeds (0--19) & cluster ARI 1.00 \\
+Ward instead of K-means & cluster ARI 0.47--0.66 \\
+Variables: prices only / PP only & cluster ARI 0.83 / 0.14--0.24 \\
+PP weighted $\times\sqrt{3}$, all households & cluster ARI with main 0.27--0.41; between households 0.47--0.72 \\
+Without KOR, LUX or CHE (one at a time) & cluster ARI 1.00, 1.00, 0.80--1.00 \\
+Without KOR, LUX and CHE together & cluster ARI 0.33--0.79 \\
+Prediction (model 1) in the data variants & FPPR $R^2$ $-$0.11 to 0.04, RMSE vs 0C 0.95 to 1.00 \\
+Prices added (model 2 vs 1), all tested datasets & RMSE change +0.4 to +11.5\% in the 11 others (main data included), $-$6.7 to +0.5\% without KOR, LUX and CHE \\
+Equivalence scale 2.0 / 2.7 & rankings identical by construction; median FPPR two earners 1.01 (2.1), 1.06 (2.0), 0.78 (2.7) \\
+Swiss and Dutch compulsory payments subtracted & CHE rank 1 / 4 / 1; NLD rank 9 / 12 / 6 (single / one / two earners) \\
+\bottomrule
+\end{tabular}
+\end{table}

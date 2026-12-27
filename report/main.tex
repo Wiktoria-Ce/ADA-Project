@@ -1,0 +1,627 @@
+\documentclass[onefignum,onetabnum]{siamart171218}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+% Let tall figures share a page with text
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\graphicspath{{./}{figures/}{report/}{report/figures/}}
+
+% Tables are written by notebook 09 into report/tables/.
+\IfFileExists{tables/tab_sources.tex}{\def\tabdir{tables/}}{\def\tabdir{report/tables/}}
+\newcommand{\PP}{\mathrm{PP}}
+\newcommand{\FPPR}{\mathrm{FPPR}}
+
+\headers{High incomes, high prices}{W. Cichowska}
+
+\title{High incomes, high prices: Where does money go further?
+\thanks{Advanced Data Analytics, HEC Lausanne, University of Lausanne,
+Autumn Semester 2026.}}
+
+\author{Wiktoria Cichowska\thanks{HEC Lausanne (exchange student),
+Technical University of Munich.}}
+
+\ifpdf
+\hypersetup{pdftitle={High incomes, high prices: Where does money go
+further?}, pdfauthor={W. Cichowska}}
+\fi
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+\begin{abstract}
+High wages are often paid in countries where living is also expensive.
+I ask how much of the income advantage of rich countries is left after
+prices are taken into account, and whether the answer is the same for a
+single person and for a family with one or two earners. I combine OECD
+Taxing Wages, Eurostat net earnings and OECD price and PPP data for 36
+countries in 2023 and three modelled households at the average wage.
+Nominal income and the price level are strongly related
+($r = 0.94$), and converting the income of a single person into
+purchasing power moves countries by up to seven places, although the broad order stays the
+same. Rankings are very similar for the three households; the few
+changes come from differences in modelled net income. Using
+K-means on purchasing power and relative prices of food, housing and
+transport, I find three broad, weakly separated country profiles. They
+are the same for all three households with my main weighting, but not
+when income gets more weight. Single purchasing power predicts family
+purchasing power very well out of sample ($R^2$ of 0.93 and 0.985), but
+a simple rule does just as well; the family-to-single ratio is hardly
+predictable, and relative prices give no consistent improvement. The
+rankings are robust to the income series and the PPP choice.
+\end{abstract}
+
+\begin{keywords}
+purchasing power parity, household income, equivalence scales,
+clustering, cross-validation
+\end{keywords}
+
+% ---------------------------------------------------------------------
+\section{Introduction}
+
+When people compare countries by salary, Switzerland, Luxembourg, the
+United States or Norway usually come out on top. As an exchange
+student in Lausanne I quickly saw the other side: rent, food and
+transport are expensive too, so a high income does not automatically
+mean that money goes further. In this project I measure
+how much of the income gap between countries is left once prices are
+taken into account.
+
+Most comparisons look at one average worker. But a country can be
+attractive for a single person and less
+attractive for a family, because taxes, child benefits and the
+treatment of a second earner differ a lot between countries. My
+original question was therefore: \emph{are the most financially
+attractive countries for a single person also the best for a family,
+and how does the ranking change when the family has one earner instead
+of two?}
+
+In this report, ``financially attractive'' has a narrow meaning: the
+modelled purchasing power of a given household type. I do not measure
+quality of life, wealth, public services or migration preferences.
+
+I work with 36 countries (the EU27, Switzerland, Norway, Iceland, the
+United States, Canada, Japan, South Korea, Australia and New Zealand)
+and three households: a single adult at the average wage, a married
+couple with two children and one earner at the average wage, and the
+same couple with two earners at the average wage. The analysis has
+three parts. First, I describe how prices change rankings and how the
+households compare. Second, I group countries with similar financial
+profiles. Third, following the feedback on my proposal to consider a
+predictive element, I test whether the position of a country for
+singles can predict its position for families.
+
+% ---------------------------------------------------------------------
+\section{The research question and the relevant literature}
+
+\subsection{Research questions}
+\begin{itemize}
+\item \textbf{RQ1.} How does accounting for living costs change country
+rankings based on nominal income?
+\item \textbf{RQ2.} Are the most financially attractive countries for
+singles also the best for families, and how does the ranking change
+when a family has one earner instead of two?
+\item \textbf{RQ3.} Which countries share similar financial profiles
+when both purchasing power and relative living costs are considered,
+and do these profiles change across household types?
+\item \textbf{RQ4.} Can a country's purchasing power for singles
+predict its purchasing power for families? \textbf{RQ4a.} Do relative
+prices of food, housing and transport improve this prediction?
+\end{itemize}
+
+\subsection{Prices and real income across countries}
+That richer countries have higher price levels is an old observation.
+Balassa \cite{balassa1964} and Samuelson \cite{samuelson1964} explained
+it by productivity: rich countries are much more productive in traded
+goods, which raises wages in the whole economy, so non-traded services
+(and housing) become expensive. Rogoff \cite{rogoff1996} reviews
+evidence that deviations from purchasing power parity fade only
+slowly, with a half-life of about three to five years, and that rich
+countries tend to have higher price levels than poor ones. Hassan
+\cite{hassan2016} shows that this positive link between income and
+prices holds for rich and middle-income countries but not for the
+poorest ones; all countries in my sample belong to the first group.
+Because exchange rates do not equalise prices, international
+comparisons of real income use purchasing power parities (PPPs). Deaton and
+Heston \cite{deaton2010} explain how PPPs are built and warn that they
+become less reliable the more the economic structures and relative
+prices of the compared countries differ. The joint Eurostat--OECD manual \cite{eurostatoecd2023}
+describes the PPP and price level indices that I use, and the Penn
+World Table \cite{feenstra2015} is a prominent example of comparing
+countries on a PPP basis. I take these methods as given and apply them
+to modelled households.
+
+\subsection{Households, equivalence scales and taxes}
+To compare households of different size I need an equivalence scale.
+Buhmann et al.\ \cite{buhmann1988} show that results on well-being and
+inequality can depend strongly on this choice, and a recent study of
+European consumption data suggests that the modified OECD scale may
+understate how much households save by living together
+\cite{pezer2025}. I still use the modified OECD
+scale, proposed by Hagenaars, de Vos and Zaidi \cite{hagenaars1994} and
+used by Eurostat: 1 for the first adult, 0.5 for each further adult and
+0.3 for each child under 14. The OECD Taxing Wages model
+\cite{oecd2024tw} computes income tax, social contributions and cash
+benefits for standard households at a given share of the average wage,
+which makes it possible to compare households on the same definition in
+every country. Such hypothetical households isolate the effect of
+the rules for a given case, but they do not describe the real
+population of a country \cite{gasior2020}. Frericks and H\"oppner
+\cite{frericks2026} find in modelled EU families that family-related
+redistribution is higher for single-earner couples. The literature on second earners shows that joint
+taxation and income-tested benefits can make a second salary much less
+rewarding \cite{thomas2016}, and that these differences matter for
+labour supply of couples across countries \cite{bick2018}. This is why
+I compare a one-earner and a two-earner family.
+
+\subsection{Methods for small cross-country samples}
+I use standard methods from the course. K-means with k-means++ starting
+points \cite{arthur2007} and Ward's hierarchical clustering
+\cite{ward1963} group countries; the silhouette coefficient
+\cite{rousseeuw1987} and the adjusted Rand index \cite{hubert1985} help
+me choose and compare groupings. Jain \cite{jain2010} reminds that
+clustering always finds groups, even when the structure is weak, so the
+result has to be validated. Principal component analysis
+\cite{jolliffe2016} helps me to interpret and plot the groups. For
+prediction I use linear and ridge regression \cite{hoerl1970,
+hastie2009} evaluated by leave-one-out cross-validation. With only 36
+observations, choosing models on the same data can give over-optimistic
+results \cite{cawley2010}, and the cross-validated error itself is
+uncertain \cite{varoquaux2018}. I therefore compare all models with
+simple benchmarks and do not interpret small differences between
+models.
+
+% ---------------------------------------------------------------------
+\section{The methodology applied}
+
+\subsection{Purchasing power}
+For country $c$ and household $s$, net income $Y_{c,s}$ is annual
+income after income tax and employee social contributions, plus cash
+benefits, in national currency. With the household consumption PPP
+$\mathrm{PPP}_c$ (national currency per US dollar) and the equivalence
+scale $e_s$, purchasing power is
+\begin{equation}\label{eq:pp}
+\PP_{c,s} = \frac{Y_{c,s}}{\mathrm{PPP}_c \, e_s}.
+\end{equation}
+It is net equivalised income in US dollars at US prices. For RQ1 I also
+compute nominal income at market exchange rates,
+$Y_{c,s}/(\mathrm{FX}_c\, e_s)$. Nominal income divided by PP equals
+$\mathrm{PPP}_c/\mathrm{FX}_c$, the price level (USA $=1$), so
+prices are not corrected twice. The scale is $e = 1$ for the single person and
+$e = 1 + 0.5 + 2 \times 0.3 = 2.1$ for both families. The number of
+earners changes the family's income, not the scale.
+
+\subsection{Household comparison}
+To compare families with singles in the same country I define the
+\emph{Family Purchasing Power Ratio}
+\begin{equation}\label{eq:fppr}
+\FPPR_{c,f} = \frac{\PP_{c,f}}{\PP_{c,\text{single}}}
+= \frac{Y_{c,f}}{2.1 \, Y_{c,\text{single}}},
+\end{equation}
+for $f \in \{\text{one earner}, \text{two earners}\}$. Because all three
+households in a country share the same PPP, the price level cancels:
+FPPR compares modelled net incomes adjusted for household size, which
+reflect taxes, contributions, benefits and gross-wage assumptions. Without any tax or benefit differences
+it would equal $1/2.1 \approx 0.48$ for one earner and
+$2/2.1 \approx 0.95$ for two earners. I also report the second-earner
+gain, $100\,(Y_{c,\text{two}}/Y_{c,\text{one}} - 1)$, which would be
+100\% under a purely proportional system.
+
+\subsection{Relative prices}
+For the price structure I divide the published price level indices of
+food, of housing and utilities and of transport by the overall price
+level of household final consumption, all on a USA $=100$ basis. A
+value above 1 means that the category's price is higher relative to
+the overall price level than in the USA. These ratios
+describe the price structure, not household budget shares.
+
+\subsection{Clustering and PCA (RQ3)}
+For each household I describe every country by four variables: its
+purchasing power and the three relative prices. Because purchasing
+power is measured in tens of thousands of dollars and relative prices
+are close to 1, I standardise each variable to mean 0 and standard
+deviation 1; otherwise income alone would decide the clusters. K-means
+minimises the within-cluster sum of squares
+$W_k = \sum_{c=1}^{k}\sum_{i\in c}\lVert z_i-\mu_c\rVert^2$ (50 random
+starts, k-means++, seed 42). Ward's method merges, step by step, the
+two groups that increase $W$ the least. I choose $k$ by looking at the
+silhouette coefficient, the elbow of $W_k$, the smallest cluster size,
+stability over random seeds and agreement with Ward together, not by
+one criterion. I compare groupings with the adjusted Rand index (ARI),
+which is 1 for identical groupings and close to 0 for chance agreement.
+PCA on the same standardised variables is used only to interpret and
+plot the clusters. As a baseline, I also cluster countries by nominal
+income alone.
+
+\subsection{Prediction (RQ4, RQ4a)}
+The targets are family purchasing power $\PP_f$ and $\FPPR_f$ for both
+family types. Family PP is almost a multiple of single PP by
+construction, $\PP_f = \FPPR_f \times \PP_\text{single}$, because both
+are based on the same average wage and the same PPP. A high $R^2$ for
+$\PP_f$ may therefore say little. FPPR removes this common level and is
+the harder test. I compare six models:
+\begin{itemize}
+\item 0A: the mean of the target in the training countries;
+\item 0B: the proportional rule $\PP_f = (k/2.1)\,\PP_\text{single}$
+for $k$ earners, i.e.\ $\FPPR_f = k/2.1$ (no parameters);
+\item 0C: $\PP_f = \widetilde{\FPPR}_f \, \PP_\text{single}$ with the
+median FPPR of the training countries ($\widetilde{\FPPR}_f$ itself
+for the FPPR target);
+\item 1: linear regression on single PP;
+\item 2: linear regression on single PP and the three relative prices;
+\item 3: ridge regression with the predictors of model 2, standardised,
+and the penalty chosen inside each training set (the scaling is
+fitted on the whole training set, not again in each inner split).
+\end{itemize}
+All models are evaluated by leave-one-out cross-validation: in 36
+rounds I fit on 35 countries and predict the one left out. Everything
+learned from data (coefficients, medians, scaling, the ridge penalty)
+uses the training countries only. I report MAE, RMSE and out-of-sample
+$R^2 = 1 - \sum(y_i-\hat y_i)^2/\sum(y_i-\bar y)^2$, which is negative
+when a model predicts worse than the overall mean. No family income
+variable is used as a predictor, because the targets are built from
+it.
+
+% ---------------------------------------------------------------------
+\section{The data set: its source, and how it was cleaned}
+
+\subsection{Sources}
+For the analysis I use five datasets, downloaded on 8 December 2026 and
+kept unchanged
+(Table~\ref{tab:sources}). I record the file name, size and SHA-256
+hash of each download, and the data preparation code (notebooks 01--04)
+checks these hashes. The exchange rates in the National Accounts table
+come from the IMF International Financial Statistics.
+
+\input{\tabdir tab_sources}
+
+\subsection{Harmonising the income sources}
+The OECD Taxing Wages data do not cover Bulgaria, Croatia, Cyprus,
+Malta and Romania, so for these five countries I take net income from
+Eurostat, which models the same households (average wage, two children
+aged 6--11). For the 27 countries that appear in both sources I
+compared the net incomes. For 22 of them the two sources differ by less
+than 0.5\%, most by less than 0.1\%. The larger gaps are Ireland and
+Hungary (OECD lower by about 4.5--7\%) and Portugal, the Netherlands and
+Spain (0.5--2\%). The two series are not independent: Eurostat's 2023
+values were compiled by the OECD. I keep OECD as the main source.
+
+For all 108 country--household values I checked that net income equals
+gross income minus taxes and contributions plus cash benefits; all
+pass. Greece is a
+special case: the OECD model adds a marriage allowance to the gross
+wage of married workers, which explains a 10\% higher gross income for
+the families; I keep it as part of the official model.
+
+\subsection{Prices and PPPs}
+I use the price level of household final consumption expenditure and
+the food, housing and transport category indices, not the broader ``actual
+individual consumption'' aggregate. The detailed PPPs come from the
+same database as the price levels, so I use them for 35 countries. For
+Bulgaria the detailed PPP (0.745) is 1.955 times the euro PPP from the
+OECD National Accounts, almost exactly the fixed rate of 1.95583 leva
+per euro, which implies that it is in leva, while my Bulgarian income and exchange
+rate are in euro. I therefore use the National Accounts PPP (0.381)
+and keep the detailed one only for comparison. Two smaller issues I
+keep as flags rather than ``fixing'' them: the Swiss National Accounts
+PPP is about 7\% higher than the detailed PPP, and for Sweden PPP,
+exchange rate and price level do not match exactly, for a reason I
+could not establish.
+
+\subsection{Merging and checks}
+I merge everything on the country code into one row per country. The
+merge stops if a country is missing or duplicated; nothing is imputed
+or dropped.
+
+% ---------------------------------------------------------------------
+\section{The implementation}
+
+The project is written in Python 3.12 with pandas, NumPy, SciPy,
+matplotlib and scikit-learn \cite{pedregosa2011} and runs on the course
+platform Nuvolos. It has ten notebooks that run in order: inspection
+(01), cleaning (02), merging (03), features (04), exploratory analysis
+(05), clustering (06), prediction (07), robustness (08), report
+figures (09) and a small extension (10). Shared functions are in a
+small \texttt{src/} folder.
+The notebooks contain checks that stop with an error if something is
+wrong (for example duplicated countries or a family income variable
+among the predictors). K-means uses the seed 42 (other seeds are a
+robustness test); a full run of notebooks 01--09 on Nuvolos on 26
+December 2026 took about 71 seconds. Every figure and table in this report is produced
+by the code: notebook 09 writes the tables as LaTeX files from the
+saved results.
+
+% ---------------------------------------------------------------------
+\section{Results}
+
+\subsection{RQ1: high incomes come with high prices}
+Nominal income and the price level are very strongly correlated
+(Pearson $r=0.94$, Figure~\ref{fig:income}). Splitting at the medians,
+17 countries have high income and high prices and 17 low income and low
+prices; only South Korea (higher income, lower prices) and Japan are
+exceptions. Converting income into purchasing power reduces the
+differences between countries considerably: the coefficient of
+variation falls from 0.53 for nominal income to 0.30 for purchasing
+power of a single person.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figure_01_income_vs_prices}
+\caption{Nominal net income of a single earner against the price level
+of household consumption, 36 countries, 2023. Dashed lines are the
+medians.}\label{fig:income}
+\end{figure}
+
+The broad order of countries survives the conversion (Spearman
+$\rho=0.953$ between the nominal and the PP ranking), but individual
+countries move a lot (Figure~\ref{fig:ranks}a). Germany gains seven
+places and South Korea and Poland six; the United States loses six
+places and Iceland and Denmark four. Switzerland is first in both
+rankings: with purchasing power of about 74{,}000 PPP dollars for a
+single person, its lead is large enough to survive its high prices
+(but see the robustness section on compulsory payments).
+The answer to RQ1 is therefore that prices compress the income gaps and
+reorder countries by up to seven places for singles, but they do not
+overturn the ranking.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\textwidth,height=0.47\textheight,keepaspectratio]{figure_02_rank_nominal_vs_pp}
+\par\small (a) Nominal vs.\ purchasing-power rank (single).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\textwidth,height=0.47\textheight,keepaspectratio]{figure_03_rank_by_scenario}
+\par\small (b) Purchasing-power rank of the three households.
+\end{minipage}
+\caption{Rankings. (a) Prices move some countries by up to seven
+places. (b) Rankings are very similar for the three households; the
+countries that move most are highlighted.}\label{fig:ranks}
+\end{figure}
+
+\subsection{RQ2: singles and families}
+The rankings of the three households are very similar
+(Figure~\ref{fig:ranks}b): the Spearman correlation is 0.971 between
+singles and one-earner families, 0.988 between singles and two-earner
+families and 0.982 between the two families. Only five countries move
+four places or more. Norway falls from 4th for singles to 9th for
+one-earner families; Belgium rises from 12th to 7th, Italy from 22nd to
+18th and Slovakia from last to 28th for one-earner families; South
+Korea rises from 11th to 7th for two-earner families. Since the price
+level is the same for all households in a country, these moves come
+from differences in modelled net income: taxes, contributions and
+benefits, and in Greece a gross-wage allowance for married workers.
+
+Every country gives a one-earner family more than a proportional share
+of a single income (FPPR between 0.50 and 0.68, against the benchmark
+0.48). For two-earner families the FPPR lies between 0.95 and 1.13. A
+second full-time salary raises family net income by 64\% (Luxembourg)
+to 95\% (Norway), with a mean of 81\%; no country reaches 100\%. This
+is in line with higher family-related redistribution for single-earner
+couples \cite{frericks2026} and with joint taxation and income-tested
+benefits making a second salary less rewarding \cite{thomas2016}.
+
+The country rules described in Taxing Wages \cite{oecd2024tw} help
+explain the extreme cases. Slovakia has the highest FPPR for one
+earner (0.68): its child tax credit is paid out even when it is larger
+than the tax due, so a one-earner couple with two children at the
+average wage has a negative income tax rate, and OECD reports the
+largest gap in disposable income between this family and a single
+worker. Norway is at the other end: in the OECD cases I use, the single
+person and the one-earner family pay the same income tax and
+contributions, and the difference in net income comes only from child
+benefits. The one-earner FPPR is therefore close to 0.50, while a
+second salary adds the most (95\%). Luxembourg taxes married couples
+jointly and gives one-earner couples large reliefs, which are partly
+lost when the second partner works, and OECD finds one of the highest
+extra tax burdens on a second earner there. In my data, a second
+full-time salary raises the family's net income by only 64\%, the
+smallest increase. Switzerland also has a high
+second-earner burden in the OECD comparison, but because it supports
+one-earner families less (FPPR 0.55), its second-earner gain is close
+to the mean (81\%). These are explanations from the rules, not tested
+causes. The answer to RQ2 is that the best countries for singles are
+mostly also the best for families, and one versus two earners changes
+the ranking only at the margins.
+
+\subsection{RQ3: three financial profiles}
+No value of $k$ is clearly best. $k=2$ has the highest silhouette
+(about 0.40) but mainly separates richer from poorer countries; $k=4$
+(0.37--0.38) has a cluster of two countries and depends on the seed;
+$k=3$ (0.36--0.37) has at least seven countries per cluster and is
+identical for every seed.
+I use $k=3$ for interpretation, not as a statistical optimum
+(Table~\ref{tab:clusters}, Figure~\ref{fig:clusters}).
+
+\input{\tabdir tab_clusters}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.60\textwidth]{figure_05_pca_clusters}
+\caption{The three profiles on the first two principal components
+(single household).}\label{fig:clusters}
+\end{figure}
+
+The first principal component (72\% of the variance) is high for
+countries with high purchasing power and relatively expensive housing,
+and low where food and transport are relatively expensive. This is
+consistent with the Balassa--Samuelson argument, which I do not test
+directly.
+The profiles differ clearly from a grouping by nominal income alone
+(ARI 0.26); South Korea, for example, has a high nominal income but
+belongs to the lower-purchasing-power group with relatively expensive
+food. With my main weighting the profiles are identical for the three
+households, partly by design, since three of the four variables are
+the same in every scenario.
+Ward clustering agrees for most countries (ARI 0.66); Canada, Czechia,
+Estonia and Slovakia lie at the borders. A silhouette of about 0.37
+indicates a weak structure by the usual guideline \cite{kaufman1990},
+so I read the three profiles as a convenient division of a continuous
+range of countries, mostly defined by the price structure, not as
+clearly separate groups.
+
+\subsection{RQ4 and RQ4a: can singles predict families?}
+For family PP, model 1 reaches an out-of-sample $R^2$ of 0.93 for one
+earner and 0.985 for two earners (Table~\ref{tab:pred}). But the
+median-FPPR rule (0C), which multiplies single PP by one number, is
+just as good. The high $R^2$ is therefore consistent with the shared
+wage level and PPP.
+
+\input{\tabdir tab_prediction}
+
+
+For the FPPR, all models have an out-of-sample $R^2$ close to zero or
+negative (best 0.04). Except for the proportional benchmark (0B),
+their RMSE ranges from 0.035 to 0.046 and is close to that of the
+median rule (0.043 and 0.035). Adding the relative prices (RQ4a)
+makes the RMSE worse by 5 to 9\%, and model 2 has a smaller prediction
+error than model 1 for only 15 to 18 of the 36 countries. The prices
+also make every target worse in 10 of the 11 data variants of the
+robustness section; only without South Korea, Luxembourg and
+Switzerland together do they lower the RMSE for three targets (by up
+to 6.7\%). The price
+coefficients are imprecise (variance inflation factor up to 5.5). In
+model 2 for two-earner PP, South Korea has the largest Cook's distance
+\cite{cook1977} (0.47). So single PP predicts family PP well, but
+mostly by construction: both come from the same wage and the same
+PPP. It predicts the FPPR hardly better than the median, and relative
+prices give no consistent improvement (RQ4a).
+
+\subsection{Robustness}
+I change one decision at a time (Table~\ref{tab:robust}). Within the
+27 shared countries, switching to the Eurostat series moves no country
+by more than two places; keeping all 36, the largest move is five
+places, with the same clusters. Switzerland stays first with the 7\%
+higher National Accounts PPP. In every version, model 1 predicts
+family PP well ($R^2 \ge 0.91$) but not the FPPR.
+
+One test changes the top of the ranking. OECD take-home pay does not
+subtract compulsory payments to private pension and health funds,
+which matter most in Switzerland and the Netherlands
+\cite{oecd2024tw}. Subtracting them with the Taxing Wages rules,
+Switzerland stays first for singles (about 63{,}000 instead of
+73{,}960 PPP USD) but falls to 4th for one-earner families, and the
+Netherlands falls from 2nd to 9th for singles. This illustrative test
+adjusts only these two countries, uses Swiss national average premiums
+from 2022 and ignores premium reductions, so I keep my main ranking
+but read the Swiss and Dutch values as overstated.
+
+\input{\tabdir tab_robustness}
+
+The clusters are less robust. Prices alone give almost the same groups
+(ARI 0.83), purchasing power alone does not (0.14--0.24), because the
+three prices together count three times as much as income. If income
+gets the same weight as the three prices together, the clusters change
+(ARI with the main ones 0.27--0.41) and differ between households (ARI
+0.47--0.72). Finally, the
+equivalence scale cannot change rankings within a household, but it
+decides whether a two-earner family is ``better off'' than a single
+(21 countries with my scale, 33 with the square-root scale, none with
+the original OECD scale). If real economies of scale are larger
+\cite{pezer2025}, the family divisor should be below 2.1 and my FPPR
+values understate families, so I do not treat $\FPPR=1$ as a
+threshold.
+
+\subsection{Extension: purchasing power and living standards}
+My measure describes a full-time worker at the average wage. To see
+how far it reflects living standards, I compare it with the Eurostat
+severe material and social deprivation rate for 2023
+\cite{data_deprivation}, available for 29 of my 36 countries (notebook
+10). Countries with more purchasing power tend to have less
+deprivation, but the link is moderate (Spearman $\rho = -0.43$ for
+singles, $-0.39$ and $-0.42$ for families; Figure~\ref{fig:deprivation}
+in the appendix). Poland, for example, ranks below Spain and Italy in
+purchasing power, but its deprivation rate is lower (3.0\%, against
+9.0\% and 4.7\%). Deprivation describes the whole population, so this
+is a comparison, not a causal result.
+
+% ---------------------------------------------------------------------
+\section{Conclusion}
+
+I asked where money goes further when both incomes and prices are taken
+into account, and whether the answer depends on the household. For RQ1,
+high incomes largely come with high prices ($r=0.94$); prices compress
+the gaps between countries and move some by up to seven places for
+singles, but
+the broad order remains; Switzerland stays first, although its lead is
+overstated because compulsory pension-fund and health payments are not
+subtracted. For RQ2, the best
+countries for singles are mostly also the best for families; one versus
+two earners changes rankings only at the margins, through modelled net
+income, not prices. For RQ3, the countries form three broad profiles
+(high purchasing power with a US-like price structure; middle
+purchasing power with relatively expensive transport; lower purchasing
+power with relatively cheap housing and expensive food). They are the
+same for all households with my main weighting, but the structure is
+weak and depends on the method and on how much weight income gets. For
+RQ4, single purchasing power predicts family purchasing power well,
+but a one-number rule does equally well; the family-to-single ratio is
+hardly predictable, and relative prices give no consistent improvement
+(RQ4a). This is consistent with the treatment of families being a
+policy choice \cite{frericks2026} rather than something that follows
+from a country's income level, although I do not test this causally.
+
+The main limitations are that the households are modelled, not real
+families \cite{gasior2020}, that one PPP is used for all households,
+that private pension and health payments are not subtracted (except in
+my Swiss and Dutch test), and that 36 countries allow only descriptive,
+non-causal results. The results describe people who work full time
+at the average wage, so they do not show unemployment or how wages
+are distributed within a country. Natural extensions are other wage
+levels, childcare costs, household-specific price indices and
+combining purchasing power with the chance of having a job.
+
+% ---------------------------------------------------------------------
+\bibliographystyle{siamplain}
+% Works with main.tex in the project root or in report/
+\IfFileExists{wc_references.bib}{\bibliography{wc_references}}{\bibliography{report/wc_references}}
+
+% ---------------------------------------------------------------------
+\appendix
+\section{Purchasing power and deprivation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{figure_10_extension_deprivation}
+\caption{Purchasing power of a single earner against the severe
+material and social deprivation rate (whole population), 29 countries
+with Eurostat data, 2023.}
+\label{fig:deprivation}
+\end{figure}
+
+\section{Declaration of tools used}
+
+I used AI tools in this project, as allowed by the course, and I
+declare them here.
+\begin{itemize}
+\item \textbf{ChatGPT (OpenAI)} helped me plan the project and discuss
+the research questions and data sources. It also
+independently audited the calculations, methodology, report,
+literature and course requirements; Claude checked each point against
+the data before any change.
+\item \textbf{OpenAI Codex} wrote the first version of the data
+preparation code (notebooks 01--03 and the shared helper functions).
+\item \textbf{Claude (Anthropic)} reviewed and simplified this code, wrote the code of notebooks 04--10 and the other
+shared functions. Claude also proposed the detailed specification of several methods, for example the benchmark models and diagnostics in RQ4, the criteria for choosing $k$ and the set of robustness tests. I decided on these proposals one by one (for example $k=3$ with equal weights and the choice of family PP and FPPR as prediction targets). Claude searched and checked the literature with me and wrote the draft text of all sections of this report from the computed results; I revised this text myself. For the project video, I set the concept, the visual style and the structure. Following my instructions, Claude wrote the draft script and the code for the animation and the background sound, and I reviewed the
+versions and decided on the changes.
+\item \textbf{NotebookLM (Google)} checked whether the citations in
+drafts of this report are supported by the source PDFs, pointed me to
+the rules in Taxing Wages that I use to explain the countries in
+Section 6.2, and reviewed the consistency and clarity of the text. I
+checked every comment against the source or my data before changing
+anything.
+\end{itemize}
+Each code file has a short note on AI use, and the full record is in
+the repository (\texttt{docs/AI\_USE.txt} and
+\texttt{docs/ai\_usage\_log.md}). The research questions, the sample,
+the households and the data sources are my choices. Other tools: Python 3.12, pandas, NumPy, SciPy, matplotlib, scikit-learn, JupyterLab on Nuvolos, and
+\LaTeX\ with the SIAM template.
+
+\end{document}

@@ -1,0 +1,205 @@
+country_code,scenario,source,residual,tolerance
+AUS,single,OECD,-1.00000761449337e-06,1e-05
+AUT,single,OECD,0.0,1e-05
+BEL,single,OECD,-7.275957614183426e-12,1e-05
+CAN,single,OECD,0.0,1e-05
+CHE,single,OECD,-1.4551915228366852e-11,1e-05
+CZE,single,OECD,0.0,1e-05
+DEU,single,OECD,7.275957614183426e-12,1e-05
+DNK,single,OECD,0.0,1e-05
+ESP,single,OECD,0.0,1e-05
+EST,single,OECD,0.0,1e-05
+FIN,single,OECD,-7.275957614183426e-12,1e-05
+FRA,single,OECD,3.637978807091713e-12,1e-05
+GRC,single,OECD,0.0,1e-05
+HUN,single,OECD,0.0,1e-05
+IRL,single,OECD,-7.275957614183426e-12,1e-05
+ISL,single,OECD,0.0,1e-05
+ITA,single,OECD,0.0,1e-05
+JPN,single,OECD,-1.000240445137024e-06,1e-05
+KOR,single,OECD,0.0,1e-05
+LTU,single,OECD,-1.8189894035458565e-12,1e-05
+LUX,single,OECD,7.275957614183426e-12,1e-05
+LVA,single,OECD,0.0,1e-05
+NLD,single,OECD,0.0,1e-05
+NOR,single,OECD,0.0,1e-05
+NZL,single,OECD,0.0,1e-05
+POL,single,OECD,0.0,1e-05
+PRT,single,OECD,-1.8189894035458565e-12,1e-05
+SVK,single,OECD,0.0,1e-05
+SVN,single,OECD,0.0,1e-05
+SWE,single,OECD,0.0,1e-05
+USA,single,OECD,0.0,1e-05
+AUT,single,Eurostat comparison,-0.010000000002037268,0.03
+BEL,single,Eurostat comparison,-7.275957614183426e-12,0.03
+BGR,single,Eurostat comparison,0.0,0.03
+CHE,single,Eurostat comparison,0.010000000009313226,0.03
+CYP,single,Eurostat comparison,0.0,0.03
+CZE,single,Eurostat comparison,0.010000000009313226,0.03
+DEU,single,Eurostat comparison,-0.010000000002037268,0.03
+DNK,single,Eurostat comparison,0.0,0.03
+ESP,single,Eurostat comparison,-3.637978807091713e-12,0.03
+EST,single,Eurostat comparison,0.0,0.03
+FIN,single,Eurostat comparison,-0.00999999999476131,0.03
+FRA,single,Eurostat comparison,0.010000000005675247,0.03
+GRC,single,Eurostat comparison,0.010000000002037268,0.03
+HRV,single,Eurostat comparison,0.0,0.03
+HUN,single,Eurostat comparison,0.03000000026077032,0.03
+IRL,single,Eurostat comparison,0.0,0.03
+ISL,single,Eurostat comparison,-0.25,0.03
+ITA,single,Eurostat comparison,0.0,0.03
+JPN,single,Eurostat comparison,0.12000000011175871,0.03
+LTU,single,Eurostat comparison,-1.8189894035458565e-12,0.03
+LUX,single,Eurostat comparison,0.0,0.03
+LVA,single,Eurostat comparison,0.0,0.03
+MLT,single,Eurostat comparison,0.0,0.03
+NLD,single,Eurostat comparison,-0.00999999999476131,0.03
+NOR,single,Eurostat comparison,0.02000000001862645,0.03
+POL,single,Eurostat comparison,0.0,0.03
+PRT,single,Eurostat comparison,-1.8189894035458565e-12,0.03
+ROU,single,Eurostat comparison,7.275957614183426e-12,0.03
+SVK,single,Eurostat comparison,1.8189894035458565e-12,0.03
+SVN,single,Eurostat comparison,0.00999999999839929,0.03
+SWE,single,Eurostat comparison,0.0,0.03
+USA,single,Eurostat comparison,0.0,0.03
+BGR,single,Eurostat,0.0,0.03
+CYP,single,Eurostat,0.0,0.03
+HRV,single,Eurostat,0.0,0.03
+MLT,single,Eurostat,0.0,0.03
+ROU,single,Eurostat,7.275957614183426e-12,0.03
+AUS,family_one,OECD,-1.00000761449337e-06,1e-05
+AUT,family_one,OECD,0.0,1e-05
+BEL,family_one,OECD,0.0,1e-05
+CAN,family_one,OECD,-1.4551915228366852e-11,1e-05
+CHE,family_one,OECD,0.0,1e-05
+CZE,family_one,OECD,-1.1641532182693481e-10,1e-05
+DEU,family_one,OECD,0.0,1e-05
+DNK,family_one,OECD,-5.820766091346741e-11,1e-05
+ESP,family_one,OECD,0.0,1e-05
+EST,family_one,OECD,0.0,1e-05
+FIN,family_one,OECD,-7.275957614183426e-12,1e-05
+FRA,family_one,OECD,-9.999930625781417e-07,1e-05
+GRC,family_one,OECD,0.0,1e-05
+HUN,family_one,OECD,0.0,1e-05
+IRL,family_one,OECD,-7.275957614183426e-12,1e-05
+ISL,family_one,OECD,0.0,1e-05
+ITA,family_one,OECD,0.0,1e-05
+JPN,family_one,OECD,-1.000240445137024e-06,1e-05
+KOR,family_one,OECD,0.0,1e-05
+LTU,family_one,OECD,-3.637978807091713e-12,1e-05
+LUX,family_one,OECD,-7.275957614183426e-12,1e-05
+LVA,family_one,OECD,0.0,1e-05
+NLD,family_one,OECD,1.0000003385357559e-06,1e-05
+NOR,family_one,OECD,0.0,1e-05
+NZL,family_one,OECD,0.0,1e-05
+POL,family_one,OECD,0.0,1e-05
+PRT,family_one,OECD,-3.637978807091713e-12,1e-05
+SVK,family_one,OECD,0.0,1e-05
+SVN,family_one,OECD,0.0,1e-05
+SWE,family_one,OECD,0.0,1e-05
+USA,family_one,OECD,0.0,1e-05
+AUT,family_one,Eurostat comparison,-0.010000000002037268,0.03
+BEL,family_one,Eurostat comparison,-7.275957614183426e-12,0.03
+BGR,family_one,Eurostat comparison,-0.010000000000218279,0.03
+CHE,family_one,Eurostat comparison,0.010000000009313226,0.03
+CYP,family_one,Eurostat comparison,0.0,0.03
+CZE,family_one,Eurostat comparison,-0.01999999990221113,0.03
+DEU,family_one,Eurostat comparison,0.0,0.03
+DNK,family_one,Eurostat comparison,0.010000000009313226,0.03
+ESP,family_one,Eurostat comparison,0.0,0.03
+EST,family_one,Eurostat comparison,0.0,0.03
+FIN,family_one,Eurostat comparison,-0.00999999999476131,0.03
+FRA,family_one,Eurostat comparison,7.275957614183426e-12,0.03
+GRC,family_one,Eurostat comparison,0.0,0.03
+HRV,family_one,Eurostat comparison,1.8189894035458565e-12,0.03
+HUN,family_one,Eurostat comparison,-0.03000000026077032,0.03
+IRL,family_one,Eurostat comparison,0.0,0.03
+ISL,family_one,Eurostat comparison,-0.25,0.03
+ITA,family_one,Eurostat comparison,0.0,0.03
+JPN,family_one,Eurostat comparison,-0.1299999998882413,0.03
+LTU,family_one,Eurostat comparison,0.0,0.03
+LUX,family_one,Eurostat comparison,-7.275957614183426e-12,0.03
+LVA,family_one,Eurostat comparison,1.8189894035458565e-12,0.03
+MLT,family_one,Eurostat comparison,0.0,0.03
+NLD,family_one,Eurostat comparison,-0.00999999999476131,0.03
+NOR,family_one,Eurostat comparison,0.02000000001862645,0.03
+POL,family_one,Eurostat comparison,0.0,0.03
+PRT,family_one,Eurostat comparison,-3.637978807091713e-12,0.03
+ROU,family_one,Eurostat comparison,7.275957614183426e-12,0.03
+SVK,family_one,Eurostat comparison,0.0,0.03
+SVN,family_one,Eurostat comparison,0.010000000002037268,0.03
+SWE,family_one,Eurostat comparison,0.0,0.03
+USA,family_one,Eurostat comparison,-7.275957614183426e-12,0.03
+BGR,family_one,Eurostat,-0.010000000000218279,0.03
+CYP,family_one,Eurostat,0.0,0.03
+HRV,family_one,Eurostat,1.8189894035458565e-12,0.03
+MLT,family_one,Eurostat,0.0,0.03
+ROU,family_one,Eurostat,7.275957614183426e-12,0.03
+AUS,family_two,OECD,0.0,1e-05
+AUT,family_two,OECD,1.4551915228366852e-11,1e-05
+BEL,family_two,OECD,-1.4551915228366852e-11,1e-05
+CAN,family_two,OECD,0.0,1e-05
+CHE,family_two,OECD,-1.0000367183238268e-06,1e-05
+CZE,family_two,OECD,0.0,1e-05
+DEU,family_two,OECD,0.0,1e-05
+DNK,family_two,OECD,0.0,1e-05
+ESP,family_two,OECD,0.0,1e-05
+EST,family_two,OECD,1.0000003385357559e-06,1e-05
+FIN,family_two,OECD,-1.4551915228366852e-11,1e-05
+FRA,family_two,OECD,9.999930625781417e-07,1e-05
+GRC,family_two,OECD,-7.275957614183426e-12,1e-05
+HUN,family_two,OECD,0.0,1e-05
+IRL,family_two,OECD,0.0,1e-05
+ISL,family_two,OECD,0.0,1e-05
+ITA,family_two,OECD,1.0000003385357559e-06,1e-05
+JPN,family_two,OECD,0.0,1e-05
+KOR,family_two,OECD,0.0,1e-05
+LTU,family_two,OECD,-3.637978807091713e-12,1e-05
+LUX,family_two,OECD,0.0,1e-05
+LVA,family_two,OECD,0.0,1e-05
+NLD,family_two,OECD,0.0,1e-05
+NOR,family_two,OECD,0.0,1e-05
+NZL,family_two,OECD,0.0,1e-05
+POL,family_two,OECD,0.0,1e-05
+PRT,family_two,OECD,-3.637978807091713e-12,1e-05
+SVK,family_two,OECD,0.0,1e-05
+SVN,family_two,OECD,0.0,1e-05
+SWE,family_two,OECD,0.0,1e-05
+USA,family_two,OECD,0.0,1e-05
+AUT,family_two,Eurostat comparison,0.0,0.03
+BEL,family_two,Eurostat comparison,0.0,0.03
+BGR,family_two,Eurostat comparison,0.0,0.03
+CHE,family_two,Eurostat comparison,0.0,0.03
+CYP,family_two,Eurostat comparison,-0.010000000002037268,0.03
+CZE,family_two,Eurostat comparison,0.029999999911524355,0.03
+DEU,family_two,Eurostat comparison,-0.00999999999476131,0.03
+DNK,family_two,Eurostat comparison,0.0,0.03
+ESP,family_two,Eurostat comparison,0.00999999999476131,0.03
+EST,family_two,Eurostat comparison,-7.275957614183426e-12,0.03
+FIN,family_two,Eurostat comparison,0.0,0.03
+FRA,family_two,Eurostat comparison,0.0,0.03
+GRC,family_two,Eurostat comparison,0.0,0.03
+HRV,family_two,Eurostat comparison,3.637978807091713e-12,0.03
+HUN,family_two,Eurostat comparison,-0.06999999843537807,0.03
+IRL,family_two,Eurostat comparison,0.0,0.03
+ISL,family_two,Eurostat comparison,-0.5,0.03
+ITA,family_two,Eurostat comparison,0.00999999999476131,0.03
+JPN,family_two,Eurostat comparison,-0.25,0.03
+LTU,family_two,Eurostat comparison,-7.275957614183426e-12,0.03
+LUX,family_two,Eurostat comparison,-0.010000000009313226,0.03
+LVA,family_two,Eurostat comparison,0.0,0.03
+MLT,family_two,Eurostat comparison,0.0,0.03
+NLD,family_two,Eurostat comparison,0.0,0.03
+NOR,family_two,Eurostat comparison,0.02000000001862645,0.03
+POL,family_two,Eurostat comparison,0.010000000009313226,0.03
+PRT,family_two,Eurostat comparison,-3.637978807091713e-12,0.03
+ROU,family_two,Eurostat comparison,0.010000000009313226,0.03
+SVK,family_two,Eurostat comparison,3.637978807091713e-12,0.03
+SVN,family_two,Eurostat comparison,0.0,0.03
+SWE,family_two,Eurostat comparison,0.0,0.03
+USA,family_two,Eurostat comparison,-1.4551915228366852e-11,0.03
+BGR,family_two,Eurostat,0.0,0.03
+CYP,family_two,Eurostat,-0.010000000002037268,0.03
+HRV,family_two,Eurostat,3.637978807091713e-12,0.03
+MLT,family_two,Eurostat,0.0,0.03
+ROU,family_two,Eurostat,0.010000000009313226,0.03

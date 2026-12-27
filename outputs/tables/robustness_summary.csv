@@ -1,0 +1,17 @@
+test,why,result,implication
+Income source (27 shared countries),Two sources for net income,"rank Spearman >= 0.996, max rank change 2, cluster ARI 1.00-1.00",Source choice does not change my conclusions; small rank shifts only (mainly IRL and HUN).
+"Income source, all 36 countries kept",Shared countries can also pass the other nine,"max rank change 5, cluster ARI 1.00-1.00",Small rank shifts; same clusters.
+Sample: OECD countries only (31),5 countries use Eurostat income,cluster ARI 0.79-1.00,"Same clusters except EST and SVK, which lie on the border between clusters 2 and 3."
+Switzerland: TABLE4 PPP,PPP sources differ by about 7%,"rank Spearman 1.000, cluster ARI 1.00-1.00",Switzerland stays first (PP about 7% lower); nothing else changes.
+Bulgaria: detailed PPP / 1.95583,"Detailed PPP is most likely in BGN, income in EUR","rank Spearman 1.000, cluster ARI 1.00-1.00",No visible effect (the two PPPs differ by 0.04%).
+TABLE4 PPP for all countries,Second official PPP series,"rank Spearman >= 0.999, cluster ARI 1.00-1.00",Rankings move by at most one place; clusters identical.
+Scaling: RobustScaler,Outliers could dominate StandardScaler,cluster ARI 1.00-1.00,Scaling choice does not matter for the clusters.
+Random seeds (0-19),K-means depends on the starting points,cluster ARI 1.00-1.00,Always the same clusters with 50 starts.
+Ward instead of K-means,Different clustering algorithm,cluster ARI 0.47-0.66,High- and low-PP groups mostly stable; the borders of cluster 2 depend on the algorithm.
+Variables: prices only / PP only,Role of each feature group,cluster ARI 0.83-0.83 / 0.14-0.24,Clusters are mainly price-structure groups; PP alone would group countries differently.
+"PP weighted x sqrt(3), all households",PP has a quarter of the weight in my main clusters,cluster ARI with main 0.27-0.41; between households 0.47-0.72,With this weighting the households no longer get the same clusters.
+"Without KOR, LUX or CHE (one at a time)",Influential observations,"cluster ARI 1.00-1.00, 1.00-1.00, 0.80-1.00",Only removing CHE changes anything (EST and SVK switch).
+"Without KOR, LUX and CHE together",Influential observations,cluster ARI 0.33-0.79,One-earner clusters change a lot (10 countries move up); cluster borders depend on the extreme countries.
+Prediction (model 1) in the data variants,RQ4 conclusion,"FPPR R2 -0.11 to 0.04, RMSE vs 0C 0.95 to 1.00","RQ4 answer holds: family PP predictable (R2 >= 0.91), FPPR not."
+"Prices added (model 2 vs 1), all tested datasets",RQ4a conclusion,"RMSE change +0.4 to +11.5% in the 11 others (main data included), -6.7 to +0.5% without KOR, LUX and CHE",No consistent benefit from the relative prices.
+Equivalence scale 2.0 / 2.7,Scale is a convention,"rankings identical by construction; median FPPR two earners 1.01 (2.1), 1.06 (2.0), 0.78 (2.7)",Within-scenario results unaffected (by construction); family vs single comparisons depend on the scale.
