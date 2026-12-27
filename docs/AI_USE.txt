@@ -31,6 +31,16 @@ Tools
   structure. Following my instructions, Claude wrote the draft script
   and the code for the animation and the background sound (26 Dec
   2026), and I reviewed the versions and decided on the changes.
+- I recorded the narration of the video myself (27 Dec 2026). Claude
+  cleaned the recording with DeepFilterNet3 (AI noise reduction),
+  FFmpeg and Praat, cut out misreadings and pauses, slightly widened
+  the melody of my voice and matched the animation to it. Whisper
+  small.en (OpenAI) was used to find misreadings and time the captions.
+  At my request, 22 unclear sentences or parts of sentences (about 80
+  seconds, in scenes 4, 6-13, 15, 19-21 and 23) were replaced with an
+  AI copy of my own voice, made from this recording with Chatterbox TTS
+  0.1.7 (Resemble AI). All these tools were run without sending my
+  recording to an outside voice service.
 - At my request (my idea), Claude also wrote notebook 10, a small
   extension that compares purchasing power with the Eurostat severe
   deprivation rate (26 Dec 2026).

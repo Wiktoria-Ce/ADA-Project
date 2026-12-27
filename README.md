@@ -66,6 +66,7 @@ couple with two children.
 | `outputs/figures/` | All figures (PNG and PDF); `report/` has Figures 1–9 |
 | `outputs/tables/` | All result tables (CSV) |
 | `report/` | Paper (`ADA_Project_Report_Wiktoria_Cichowska.pdf`), LaTeX source, bibliography, figures and the tables written by notebook 09 |
+| `presentation/` | Recorded presentation of the project (`ADA_Project_Video_Wiktoria_Cichowska.mp4`, 13 minutes) |
 
 ## Workflow
 
@@ -183,7 +184,8 @@ samples.
 
 ## AI use
 
-I used AI tools (ChatGPT, OpenAI Codex, Claude and NotebookLM) and declare
+I used AI tools (ChatGPT, OpenAI Codex, Claude and NotebookLM, and for the
+video sound Chatterbox TTS, DeepFilterNet3 and Whisper) and declare
 them in `docs/AI_USE.txt`. Most of the code was written by AI at my
 request, and Claude drafted the texts in the notebooks and this README.
 ChatGPT also audited the project in December 2026. Each code file starts
